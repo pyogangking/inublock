@@ -20,7 +20,7 @@ interface Brick {
 
 interface RankEntry {
   name: string;
-  time: number;
+  time: number | string;
   date: string;
 }
 
@@ -149,7 +149,7 @@ const BreakoutGame: React.FC<BreakoutGameProps> = ({ playerName, onExit }) => {
 
   // Ranking logic (Google Sheets + LocalStorage Fallback)
   const saveRanking = useCallback(async (finalTime: number) => {
-    const data = { name: playerName, finishtime: finalTime };
+    const data = { name: playerName, finishtime: formatTime(finalTime) };
     
     // 1. Save to LocalStorage
     const saved = localStorage.getItem('inu_breakout_rankings');
