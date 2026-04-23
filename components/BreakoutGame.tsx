@@ -155,7 +155,7 @@ const BreakoutGame: React.FC<BreakoutGameProps> = ({ playerName, onExit }) => {
     const saved = localStorage.getItem('inu_breakout_rankings');
     const currentRanks: RankEntry[] = saved ? JSON.parse(saved) : [];
     const newEntry = { name: playerName, time: finalTime, date: new Date().toLocaleDateString() };
-    const localUpdated = [...currentRanks, newEntry].sort((a, b) => a.time - b.time).slice(0, 3);
+    const localUpdated = [...currentRanks, newEntry].sort((a, b) => Number(a.time) - Number(b.time)).slice(0, 3);
     localStorage.setItem('inu_breakout_rankings', JSON.stringify(localUpdated));
     setRankings(localUpdated);
 
